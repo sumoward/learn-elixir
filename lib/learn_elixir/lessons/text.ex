@@ -5,19 +5,26 @@ defmodule LearnElixir.Lessons.Text do
   """
 
   @doc """
-  Normalizes text and counts words. The pipe supplies the first argument
-  of the next call, and the final value is returned implicitly.
+  Normalizes text and counts words made of letters or numbers. The pipe
+  supplies the first argument of the next call, and the final value is
+  returned implicitly.
 
       iex> text = "OTP, OTP!"
       iex> LearnElixir.Lessons.Text.frequencies(text)
       %{"otp" => 2}
       iex> text
       "OTP, OTP!"
+
+      iex> LearnElixir.Lessons.Text.frequencies("I ❤️ Elixir")
+      %{"elixir" => 1, "i" => 1}
+      iex> LearnElixir.Lessons.Text.frequencies("Café CAFE\u0301 42")
+      %{"42" => 1, "café" => 2}
   """
   def frequencies(text) do
     text
     |> String.downcase()
-    |> String.split(~r/[^\p{L}\p{M}\p{N}]+/u, trim: true)
+    |> String.normalize(:nfc)
+    |> String.split(~r/[^\p{L}\p{N}]+/u, trim: true)
     |> Enum.frequencies()
   end
 
