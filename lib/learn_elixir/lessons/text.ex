@@ -19,10 +19,13 @@ defmodule LearnElixir.Lessons.Text do
       %{"elixir" => 1, "i" => 1}
       iex> LearnElixir.Lessons.Text.frequencies("Café CAFE\u0301 42")
       %{"42" => 1, "café" => 2}
+
+      iex> LearnElixir.Lessons.Text.frequencies("ΦΩΣ φως")
+      %{"φως" => 2}
   """
   def frequencies(text) do
     text
-    |> String.downcase()
+    |> String.downcase(:greek)
     |> String.normalize(:nfc)
     |> String.split(~r/[^\p{L}\p{N}]+/u, trim: true)
     |> Enum.frequencies()

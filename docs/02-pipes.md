@@ -4,8 +4,9 @@ Read [Text.frequencies/1](../lib/learn_elixir/lessons/text.ex) and run
 `mix lesson text`.
 
 `value |> fun(arg)` means `fun(value, arg)`. The word-count pipeline
-lowercases the string, normalizes equivalent Unicode spellings, splits it
-at characters other than letters and numbers, then counts the pieces.
+lowercases the string (including Greek final sigma), normalizes equivalent
+Unicode spellings, splits it at characters other than letters and numbers,
+then counts the pieces.
 Each step returns a new value; none changes the input string. An
 Elixir variable can be rebound, but the original value cannot be mutated.
 
