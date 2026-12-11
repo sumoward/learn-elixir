@@ -4,11 +4,11 @@ defmodule LearnElixir.Lessons.Text do
   and lazy streams. Each pipeline transforms data without changing the original.
   """
 
-  @word_pattern ~r/[\p{L}\p{N}][\p{L}\p{N}\p{M}]*/u
+  @word_pattern ~r/(?:\p{L}\p{M}*|\p{N})+/u
 
   @doc """
-  Normalizes and counts words that start with a letter or number and may
-  contain combining marks. The pipe supplies the first argument of the
+  Normalizes and counts words made of letters and numbers. Combining marks
+  can extend letters but not numbers. The pipe supplies the first argument of the
   next call, and the final value is returned implicitly.
 
       iex> text = "OTP, OTP!"
@@ -19,6 +19,10 @@ defmodule LearnElixir.Lessons.Text do
 
       iex> LearnElixir.Lessons.Text.frequencies("I ❤️ Elixir")
       %{"elixir" => 1, "i" => 1}
+
+      iex> LearnElixir.Lessons.Text.frequencies("1️⃣First first")
+      %{"1" => 1, "first" => 2}
+
       iex> LearnElixir.Lessons.Text.frequencies("Café CAFE\u0301 42")
       %{"42" => 1, "café" => 2}
 
