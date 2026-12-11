@@ -4,10 +4,12 @@ defmodule LearnElixir.Lessons.Text do
   and lazy streams. Each pipeline transforms data without changing the original.
   """
 
+  @word_pattern ~r/[\p{L}\p{N}][\p{L}\p{N}\p{M}]*/u
+
   @doc """
-  Normalizes text and counts words made of letters or numbers. The pipe
-  supplies the first argument of the next call, and the final value is
-  returned implicitly.
+  Normalizes and counts words that start with a letter or number and may
+  contain combining marks. The pipe supplies the first argument of the
+  next call, and the final value is returned implicitly.
 
       iex> text = "OTP, OTP!"
       iex> LearnElixir.Lessons.Text.frequencies(text)
@@ -20,16 +22,24 @@ defmodule LearnElixir.Lessons.Text do
       iex> LearnElixir.Lessons.Text.frequencies("Café CAFE\u0301 42")
       %{"42" => 1, "café" => 2}
 
+      iex> LearnElixir.Lessons.Text.frequencies("नमस्ते नमस्ते")
+      %{"नमस्ते" => 2}
+
       iex> LearnElixir.Lessons.Text.frequencies("ΦΩΣ φως")
+      %{"φως" => 2}
+
+      iex> LearnElixir.Lessons.Text.frequencies("ΦΩΣ.ΦΩΣ")
       %{"φως" => 2}
   """
   def frequencies(text) do
     text
-    |> String.downcase(:greek)
-    |> String.normalize(:nfc)
-    |> String.split(~r/[^\p{L}\p{N}]+/u, trim: true)
-    |> Enum.frequencies()
+    |> words()
+    |> Enum.frequencies_by(fn word ->
+      word |> String.downcase(:greek) |> String.normalize(:nfc)
+    end)
   end
+
+  defp words(text), do: for([word] <- Regex.scan(@word_pattern, text), do: word)
 
   @doc """
   Counts the items in a list using a tail-recursive accumulator.
