@@ -5,8 +5,9 @@ Read [Text.frequencies/1](../lib/learn_elixir/lessons/text.ex) and run
 
 `value |> fun(arg)` means `fun(value, arg)`. The word-count pipeline
 lowercases the string (including Greek final sigma), normalizes equivalent
-Unicode spellings, splits it at characters other than letters and numbers,
-then counts the pieces.
+Unicode spellings, finds tokens that start with letters or numbers and may
+contain combining marks, then counts those tokens. Standalone marks do not
+start words.
 Each step returns a new value; none changes the input string. An
 Elixir variable can be rebound, but the original value cannot be mutated.
 
