@@ -11,6 +11,9 @@ defmodule LearnElixir.Lessons.Text do
   can extend letters but not numbers. The pipe supplies the first argument of the
   next call, and the final value is returned implicitly.
 
+  Tokenization is simplified for this lesson and does not implement the full
+  Unicode word-boundary rules (UAX #29).
+
       iex> text = "OTP, OTP!"
       iex> LearnElixir.Lessons.Text.frequencies(text)
       %{"otp" => 2}

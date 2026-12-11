@@ -12,6 +12,12 @@ sigma the right context even when words are separated only by punctuation.
 Each step returns a new value; none changes the input string. An
 Elixir variable can be rebound, but the original value cannot be mutated.
 
+This tokenizer is a teaching example, not an implementation of the full
+[Unicode word-boundary rules (UAX #29)](https://www.unicode.org/reports/tr29/#Word_Boundaries).
+For example, it counts `room1️⃣` as `room1` rather than treating the keycap
+as a separate emoji. For real-world text, use a Unicode word segmentation
+library rather than this regex or whitespace splitting with `String.split/1`.
+
 ```elixir
 text = "Code, CODE!"
 normalized = String.downcase(text)
