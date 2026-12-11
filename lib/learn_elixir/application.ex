@@ -11,7 +11,8 @@ defmodule LearnElixir.Application do
   def start(_type, _args) do
     children = [
       {Registry, keys: :unique, name: LearnElixir.QueueRegistry},
-      {DynamicSupervisor, strategy: :one_for_one, name: LearnElixir.QueueSupervisor}
+      {DynamicSupervisor,
+       strategy: :one_for_one, name: LearnElixir.QueueSupervisor, max_restarts: 10, max_seconds: 5}
     ]
 
     opts = [strategy: :rest_for_one, name: LearnElixir.Supervisor]
