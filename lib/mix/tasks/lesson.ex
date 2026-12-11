@@ -7,6 +7,7 @@ defmodule Mix.Tasks.Lesson do
   require LearnElixir.Lessons.Macros, as: Macros
 
   @shortdoc "Runs an interactive-learning example from the command line"
+  @requirements ["app.config"]
   @moduledoc """
   Run one of the demos:
 
