@@ -27,13 +27,16 @@ defmodule LearnElixir.Lessons.Text do
 
       iex> LearnElixir.Lessons.Text.frequencies("ΦΩΣ φως")
       %{"φως" => 2}
+
+      iex> LearnElixir.Lessons.Text.frequencies("ΦΩΣ.ΦΩΣ")
+      %{"φως" => 2}
   """
   def frequencies(text) do
     text
-    |> String.downcase(:greek)
-    |> String.normalize(:nfc)
     |> words()
-    |> Enum.frequencies()
+    |> Enum.frequencies_by(fn word ->
+      word |> String.downcase(:greek) |> String.normalize(:nfc)
+    end)
   end
 
   defp words(text), do: for([word] <- Regex.scan(@word_pattern, text), do: word)
