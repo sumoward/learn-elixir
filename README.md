@@ -1,5 +1,7 @@
 # Learn Elixir: a little job queue
 
+[![CI](https://github.com/sumoward/learn-elixir/actions/workflows/ci.yml/badge.svg)](https://github.com/sumoward/learn-elixir/actions/workflows/ci.yml) [![Elixir](https://img.shields.io/badge/Elixir-OTP-4e2a8e.svg)](mix.exs) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 Give two queues some text jobs, count words concurrently, then crash one queue
 on purpose. Its supervisor replaces the failed process under the same name
 while the other queue keeps working. It's one small Mix app with no external
