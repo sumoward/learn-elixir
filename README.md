@@ -93,3 +93,14 @@ mix test
 
 ExUnit tests the queue and demos. It also runs the `iex>` examples in the
 module docs as doctests, so you can read and execute the same examples.
+
+## Documentation
+
+- [Project wiki](https://github.com/sumoward/learn-elixir/wiki)
+- [Contributing](CONTRIBUTING.md)
+- [Security policy](SECURITY.md)
+- [Code of Conduct](CODE_OF_CONDUCT.md)
+
+## Licence
+
+MIT — see [LICENSE](LICENSE).
